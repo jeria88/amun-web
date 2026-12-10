@@ -452,8 +452,12 @@ html:not(.js-ready) .contact-page .crayon-mask-path {
 }
 
 .contact-layout .side-card--rose {
-  padding: 34px 32px 42px;
+  padding: 36px 28px;
   background: var(--amun-rose-wash, #FDF1F7);
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  justify-content: center;
+  align-content: center;
 }
 
 .contact-layout .side-card--water {
@@ -466,7 +470,7 @@ html:not(.js-ready) .contact-page .crayon-mask-path {
 .contact-layout .side-title {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 12px;
   margin: 0 0 28px;
   font-family: var(--font-heading);
@@ -609,7 +613,7 @@ html:not(.js-ready) .contact-page .crayon-mask-path {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .contact-layout .side-card--rose {
-    padding: 24px 20px 26px;
+    padding: 26px 20px;
   }
   .contact-layout .side-card--water {
     padding: 22px 18px;

@@ -2,6 +2,8 @@
 .services-page {
   --svc-blue: var(--amun-blue, #384D95);
   --svc-rose: var(--amun-rose, #E63E88);
+  --svc-dot-pattern: radial-gradient(circle, rgba(56, 77, 149, .19) 1px, transparent 1.25px);
+  --svc-dot-size: var(--amun-dot-size, 18px);
   background: #fff;
 }
 .services-page .rep { background-color: #fff; }
@@ -65,11 +67,17 @@
 .services-page .cta {
   position: relative;
   overflow: hidden;
+}
+.services-page .cta {
   background-image: none !important;
 }
 .services-page .hero {
   overflow-x: clip;
   overflow-y: visible;
+  background-image: var(--svc-dot-pattern);
+  background-size: var(--svc-dot-size) var(--svc-dot-size);
+  background-position: center bottom;
+  background-repeat: repeat;
 }
 .services-page .hero::before,
 .services-page .hero::after,
@@ -236,6 +244,10 @@ html:not(.js-ready) .services-page .crayon-mask-path {
   font-size: 18.5px;
   line-height: 1.44;
 }
+.services-page .servicios-hero__box .p strong,
+.services-page .tramite p strong {
+  font-weight: 600;
+}
 .services-page .servicios-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -287,9 +299,15 @@ html:not(.js-ready) .services-page .crayon-mask-path {
 
 /* ═══════════ REVISIÓN B — FASE 02: GRILLA 4-4-2 Y TEXTURA PUNTEADA ═══════════ */
 .services-page .tramites {
+  position: relative;
   background-color: #fff;
-  background-image: radial-gradient(circle, var(--amun-dot-color, rgba(56, 77, 149, .14)) .85px, transparent 1.05px);
-  background-size: var(--amun-dot-size, 18px) var(--amun-dot-size, 18px);
+  background-image: var(--svc-dot-pattern);
+  background-size: var(--svc-dot-size) var(--svc-dot-size);
+  background-position: center top;
+}
+.services-page .tramites > .flow__inner {
+  position: relative;
+  z-index: 1;
 }
 .services-page .tramites__grid {
   display: grid;

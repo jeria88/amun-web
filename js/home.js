@@ -30,56 +30,57 @@ document.addEventListener('DOMContentLoaded', function () {
     var vw = window.innerWidth;
 
     if (vw <= 600) {
-      // Mobile: espacio negativo del cielo a la izquierda de Susana, bajo el navbar
+      // Mobile: espacio negativo del cielo a la izquierda de la cabeza de Susana, bajo el navbar
       var susanaHeadLeft = toHeroX(1545);
-      var targetX = Math.min(toHeroX(1265), susanaHeadLeft - noteW / 2 - 14);
-      var minLeft = 16 + noteW / 2;
+      var targetX = Math.min(toHeroX(1235), susanaHeadLeft - noteW / 2 - 10);
+      var minLeft = 14 + noteW / 2;
       var x = Math.max(minLeft, targetX);
-      var y = Math.max(108 + noteH / 2, toHeroY(315));
+      var y = Math.max(96 + noteH / 2, toHeroY(270));
       hero.style.setProperty('--hero-note-left', x.toFixed(1) + 'px');
       hero.style.setProperty('--hero-note-top', y.toFixed(1) + 'px');
       return;
     }
 
-    // Desktop y Tablet: espacio negativo del cielo a la derecha de Susana,
-    // debajo de la copa superior derecha (y<=416) y despejado del arbusto medio derecho
+    // Desktop y Tablet: cielo abierto a la derecha de la cabeza de Susana (fiel al mockup Hero 02)
     var isNarrowTablet = vw > 600 && vw <= 840;
-    var susanaRight = toHeroX(isNarrowTablet ? 1900 : 1922);
-    var treeCanopyBottom = toHeroY(isNarrowTablet ? 378 : 418);
-    var rightShrubLeft = toHeroX(2378);
+    var susanaHeadRight = toHeroX(isNarrowTablet ? 1945 : 1965);
+    var idealX = toHeroX(isNarrowTablet ? 2180 : 2215);
+    var idealY = toHeroY(isNarrowTablet ? 300 : 308);
 
-    var idealX = toHeroX(isNarrowTablet ? 2095 : 2162);
-    var idealY = toHeroY(isNarrowTablet ? 472 : 518);
-
-    var rightPad = isNarrowTablet ? 12 : 18;
+    var rightPad = isNarrowTablet ? 12 : 20;
     var susanaGap = isNarrowTablet ? 12 : 18;
-    var maxRightCenter = Math.min(heroRect.width - rightPad - noteW / 2, rightShrubLeft - 14 - noteW / 2);
-    var minLeftCenter = susanaRight + susanaGap + noteW / 2;
+    var maxRightCenter = heroRect.width - rightPad - noteW / 2;
+    var minLeftCenter = susanaHeadRight + susanaGap + noteW / 2;
     var finalX = Math.min(idealX, maxRightCenter);
     if (finalX < minLeftCenter) {
-      finalX = Math.min(heroRect.width - rightPad - noteW / 2, minLeftCenter);
+      finalX = Math.min(maxRightCenter, minLeftCenter);
     }
 
-    // Margen de seguridad vertical considerando inclinación (-5deg) y oscilación de la copa
+    // Mantener despeje bajo el navbar sticky considerando inclinación (-5deg)
+    var navClearance = (vw <= 999 ? 76 : (vw <= 1240 ? 82 : 86)) + 16;
     var tiltLift = (noteW / 2) * 0.088;
-    var minTopCenter = treeCanopyBottom + (isNarrowTablet ? 16 : 20) + noteH / 2 + tiltLift;
+    var minTopCenter = navClearance + noteH / 2 + tiltLift;
     var finalY = Math.max(idealY, minTopCenter);
 
     hero.style.setProperty('--hero-note-left', finalX.toFixed(1) + 'px');
     hero.style.setProperty('--hero-note-top', finalY.toFixed(1) + 'px');
   }
 
-  // Encuadre responsive garantizado del escenario SVG
+  // Encuadre responsive garantizado del escenario SVG (Hero 02)
   function adjustHeroViewBox() {
     if (!stage) return;
-    if (window.innerWidth <= 600) {
-      stage.setAttribute('viewBox', '520 -80 2050 1600');
+    var vw = window.innerWidth;
+    if (vw <= 600) {
+      stage.setAttribute('viewBox', '890 -220 1540 1660');
       stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
-    } else if (window.innerWidth <= 999) {
-      stage.setAttribute('viewBox', '360 0 2200 1440');
+    } else if (vw <= 999) {
+      stage.setAttribute('viewBox', '340 -100 2220 1540');
       stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
-    } else if (window.innerWidth <= 1240) {
-      stage.setAttribute('viewBox', '200 0 2360 1440');
+    } else if (vw <= 1240) {
+      stage.setAttribute('viewBox', '180 0 2380 1440');
+      stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
+    } else if (vw <= 1360) {
+      stage.setAttribute('viewBox', '100 0 2460 1440');
       stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
     } else {
       stage.setAttribute('viewBox', '0 0 2560 1440');
